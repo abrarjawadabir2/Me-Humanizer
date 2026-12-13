@@ -1,0 +1,11 @@
+[package]
+name = "me-humanizer"
+version = "0.1.0"
+edition = "2021"
+description = "Offline formal English style checker"
+license = "MIT"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1

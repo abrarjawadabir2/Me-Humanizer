@@ -1,0 +1,4 @@
+interface:
+  display_name: "Me Humanizer"
+  short_description: "Edit formal English for clarity and precision"
+  default_prompt: "Use $me-humanizer to proofread and improve this draft."

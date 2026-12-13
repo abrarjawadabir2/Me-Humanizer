@@ -1,0 +1,31 @@
+name: Weekly source review
+on:
+  schedule:
+    - cron: '17 2 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: source-review
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - run: cargo test --locked
+      - run: python scripts/refresh_sources.py
+      - name: Save weekly source metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add references/source-status.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh writing guidance source metadata"
+            git push
+          fi
