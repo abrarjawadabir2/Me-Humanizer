@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "me-humanizer"
+version = "0.1.0"
+description = "Lightweight offline formal English style checker for people and AI agents"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {file = "LICENSE"}
+authors = [{name = "MD. Abrar Jawad Abir"}]
+dependencies = []
+keywords = ["writing", "proofreading", "english", "style", "ai-agents"]
+
+[project.urls]
+Repository = "https://github.com/abrarjawadabir2/Me-Humanizer"
+Issues = "https://github.com/abrarjawadabir2/Me-Humanizer/issues"
+
+[project.scripts]
+me-humanizer-py = "me_humanizer:main"
+
+[tool.setuptools]
+package-dir = {"" = "scripts"}
+py-modules = ["me_humanizer"]

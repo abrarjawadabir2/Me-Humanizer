@@ -1,5 +1,7 @@
 # Me Humanizer
 
+[![CI](https://github.com/abrarjawadabir2/Me-Humanizer/actions/workflows/ci.yml/badge.svg)](https://github.com/abrarjawadabir2/Me-Humanizer/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/abrarjawadabir2/Me-Humanizer)](https://github.com/abrarjawadabir2/Me-Humanizer/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 ![Illustration of an AI editing assistant reviewing and improving a draft](assets/editor.svg)
 
 A lightweight, open-source editorial assistant by **MD. Abrar Jawad Abir**. Improve formal English without losing the author's meaning, facts or voice.
@@ -18,6 +20,29 @@ cargo run --release -- --fix < draft.txt > polished.txt
 ```
 
 Check mode reports possible wordiness and unsupported-sounding generalities. Fix mode makes limited whitespace edits; Python additionally removes stray spaces before commas and semicolons. Rust deliberately skips entire lines with quotes or inline structured material; Python skips protected spans. The Python output is JSON, and Rust outputs tab-separated findings (line, phrase, suggestion). Neither replaces the original file.
+
+## Installable packages
+
+Download the Linux binary archive or Python wheel from the [latest GitHub release](https://github.com/abrarjawadabir2/Me-Humanizer/releases/latest). Verify the checksums in the release before installing.
+
+```sh
+# Install Python directly from the repository in a virtual environment
+python3 -m pip install .
+me-humanizer-py --check < draft.txt
+
+# Install the Rust CLI directly from GitHub
+cargo install --git https://github.com/abrarjawadabir2/Me-Humanizer.git --locked
+me-humanizer --check < draft.txt
+
+# GitHub Container Registry (requires package read access if private)
+docker run --rm -i ghcr.io/abrarjawadabir2/me-humanizer:0.1.0 --check < draft.txt
+```
+
+The release workflow builds a Linux x86-64 binary, a Python wheel and a versioned container image. Neither PyPI nor crates.io registration is required. 
+
+## Support the project
+
+If the project is useful, consider starring it, reporting issues or sponsoring the maintainer through the repository's Sponsor button when available. Funding configuration is in [FUNDING.yml](.github/FUNDING.yml).
 
 ## Use with AI agents
 

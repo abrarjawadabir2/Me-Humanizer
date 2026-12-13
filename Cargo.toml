@@ -2,8 +2,13 @@
 name = "me-humanizer"
 version = "0.1.0"
 edition = "2021"
-description = "Offline formal English style checker"
+description = "Lightweight offline formal English style checker for people and AI agents"
 license = "MIT"
+authors = ["MD. Abrar Jawad Abir"]
+repository = "https://github.com/abrarjawadabir2/Me-Humanizer"
+readme = "README.md"
+keywords = ["writing", "english", "proofreading", "cli"]
+categories = ["command-line-utilities", "text-processing"]
 
 [profile.release]
 strip = true
