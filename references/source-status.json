@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-12-14T17:28:27+00:00",
+  "sources": [
+    {
+      "name": "Wikipedia: Signs of AI writing",
+      "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+      "resolved_url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+      "sha256": "b74059225caae9aec08f8c940e57aba3c6c3c96a75b01aa099f0b717963c1b21",
+      "last_modified": "Mon, 14 Dec 2026 13:26:02 GMT"
+    },
+    {
+      "name": "GOV.UK: Tone",
+      "url": "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/right-tone/",
+      "resolved_url": "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/right-tone/",
+      "sha256": "fc2642da48bc08ea8a4863d6c0fce95f3f2be483bee3302b5e95b13f4865dd97",
+      "last_modified": "Mon, 14 Dec 2026 16:42:26 GMT"
+    },
+    {
+      "name": "Digital.gov: Plain language",
+      "url": "https://digital.gov/guides/plain-language",
+      "resolved_url": "https://digital.gov/guides/plain-language",
+      "sha256": "228dd96e037fd919982c15a97c816bfa307040af6d3e7a92cc82e85bddbea693",
+      "last_modified": "Mon, 14 Dec 2026 17:09:39 GMT"
+    }
+  ]
+}
