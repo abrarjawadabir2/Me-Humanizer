@@ -16,7 +16,12 @@ RULES = (
     ("in today's fast-paced world", "", "consider a specific context"),
 )
 # Skip structured lines, fenced blocks, and inline protected spans.
-PROTECTED = re.compile(r'(`[^`]*`|https?://\S+|\[[^\]]*\]\([^)]*\)|"[^"]*"|“[^”]*”|‘[^’]*’|(?<!\w)\x27[^\x27]*\x27(?!\w))')
+# A single quote inside a word (such as don't) does not end a quotation.
+PROTECTED = re.compile(
+    r'(`[^`]*`|https?://\S+|\[[^\]]*\]\([^)]*\)|"[^"]*"|“[^”]*”'
+    r'|‘(?:[^’‘]|(?<=\w)’(?=\w))*’(?!\w)'
+    r'|(?<!\w)\x27(?:[^\x27]|(?<=\w)\x27(?=\w))*\x27(?!\w))'
+)
 STRUCTURED = re.compile(r'^\s*(?:[#>|]|[-*+]\s|\d+\.\s|\[|<|~~~|```)')
 
 def review(text, fix=False):
@@ -34,8 +39,10 @@ def review(text, fix=False):
         parts = PROTECTED.split(line)
         for i in range(0, len(parts), 2):
             chunk = parts[i]
+            # Match both spellings without changing the author's punctuation.
+            searchable = chunk.replace("’", "'")
             for phrase, replacement, reason in RULES:
-                if re.search(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", chunk, re.I):
+                if re.search(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", searchable, re.I):
                     findings.append({"line": number, "phrase": phrase, "reason": reason, "suggestion": replacement or None})
             # Only apply mechanical cleanup; wording suggestions need context.
             if fix:

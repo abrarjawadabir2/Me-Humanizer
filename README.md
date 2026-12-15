@@ -19,7 +19,11 @@ cargo run --release -- --check < draft.txt
 cargo run --release -- --fix < draft.txt > polished.txt
 ```
 
-Check mode reports possible wordiness and unsupported-sounding generalities. Fix mode makes limited whitespace edits; Python additionally removes stray spaces before commas and semicolons. Rust deliberately skips entire lines with quotes or inline structured material; Python skips protected spans. The Python output is JSON, and Rust outputs tab-separated findings (line, phrase, suggestion). Neither replaces the original file.
+Check mode reports possible wordiness and broad generalities. Both helpers recognise `in today's fast-paced world` with a straight or curly apostrophe and suggest reviewing the context. They leave the wording intact. See the [worked example](references/editorial.md#review-a-broad-opening-in-context).
+
+Fix mode makes limited whitespace edits. Python also removes stray spaces before commas and semicolons. Python skips protected spans, including single-line quotations containing contractions. Rust skips whole lines with quotation marks or inline structured material. It checks words with internal apostrophes but still skips those lines in fix mode. Review changes to complex or multiline quotations manually.
+
+Python returns JSON findings. Rust returns tab-separated findings (line, phrase, suggestion). Neither replaces the original file.
 
 ## Installable packages
 

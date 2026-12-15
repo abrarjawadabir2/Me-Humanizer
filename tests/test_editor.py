@@ -16,5 +16,22 @@ class EditorTests(unittest.TestCase):
         fixed = editor.review("Hello  world , today.  \n", True)[0]
         self.assertEqual(editor.review(fixed, True)[0], fixed)
         self.assertTrue(fixed.endswith("  \n"))
+
+    def test_apostrophes_in_prose(self):
+        phrase = "in today's fast-paced world"
+        for mark in ("'", "’"):
+            text = f"In today{mark}s fast-paced world, the office opens at nine."
+            result, findings = editor.review(text)
+            self.assertEqual(result, text)
+            self.assertEqual([f["phrase"] for f in findings], [phrase])
+            self.assertIsNone(findings[0]["suggestion"])
+            self.assertEqual(editor.review(text, True)[0], text)
+
+    def test_apostrophes_inside_quotations(self):
+        for quote in ("'Don't  leave in order to help.'", "‘Don’t  leave in order to help.’"):
+            text = f"He  wrote {quote}  Then  he left."
+            self.assertEqual(editor.review(text, True), (f"He wrote {quote}  Then he left.", []))
+            findings = editor.review(quote + " In order to go.")[1]
+            self.assertEqual([f["phrase"] for f in findings], ["in order to"])
 if __name__ == "__main__":
     unittest.main()

@@ -19,13 +19,27 @@ fn contains_phrase(text: &str, phrase: &str) -> bool {
         && !lower[start + matched.len()..].chars().next().map_or(false, word)
     })
 }
-fn protected(line: &str) -> bool {
+fn has_single_quote(line: &str, editing: bool) -> bool {
+    let mut chars = line.chars().peekable();
+    let mut after_letter = false;
+    while let Some(c) = chars.next() {
+        // Only check mode may look past an apostrophe between letters.
+        if matches!(c, '\'' | '’')
+            && (editing || !after_letter || !chars.peek().map_or(false, |c| c.is_alphabetic()))
+        {
+            return true;
+        }
+        after_letter = c.is_alphabetic();
+    }
+    false
+}
+fn protected(line: &str, editing: bool) -> bool {
     let trim = line.trim_start();
     line.starts_with("    ") || line.starts_with('\t')
         || trim.starts_with(['#', '>', '|', '[', '<'])
         || trim.starts_with("- ") || trim.starts_with("* ") || trim.starts_with("+ ")
         || trim.split_once(". ").map_or(false, |(a, _)| !a.is_empty() && a.chars().all(|c| c.is_ascii_digit()))
-        || line.contains(['`', '"', '\'', '“', '”', '‘', '’'])
+        || line.contains(['`', '"', '“', '”', '‘']) || has_single_quote(line, editing)
         || line.contains("://") || line.contains("](")
 }
 fn fix(line: &str) -> String {
@@ -53,14 +67,15 @@ fn process(text: &str, editing: bool) -> String {
             if editing { result.push_str(line); }
             continue;
         }
-        if fence.is_some() || protected(line) {
+        if fence.is_some() || protected(line, editing) {
             if editing { result.push_str(line); }
             continue;
         }
         if editing { result.push_str(&fix(line)); }
         else {
+            let searchable = line.replace('’', "'");
             for (phrase, hint) in RULES {
-                if contains_phrase(line, phrase) {
+                if contains_phrase(&searchable, phrase) {
                     result.push_str(&format!("{}\t{}\t{}\n", index + 1, phrase, hint));
                 }
             }
@@ -92,4 +107,25 @@ mod tests {
         assert_eq!(process(text, true), "```\nfoo  bar\n```\n\"keep  this\"\nEdit this.\n");
     }
     #[test] fn retains_markdown_breaks() { assert_eq!(process("Keep this  \n", true), "Keep this  \n"); }
+    #[test]
+    fn apostrophes_in_prose() {
+        for mark in ["'", "’"] {
+            let text = format!("In today{mark}s fast-paced world, the office opens at nine.");
+            assert_eq!(process(&text, false), "1\tin today's fast-paced world\tconsider a specific context\n");
+            assert_eq!(process(&text, true), text);
+        }
+    }
+    #[test]
+    fn apostrophes_keep_protections() {
+        for text in [
+            "'Don't  leave in order to help.'",
+            "‘Don’t  leave in order to help.’",
+            "In today's fast-paced world, see https://example.org",
+            "Don’t edit `in order to`.",
+        ] {
+            assert_eq!(process(text, false), "");
+            assert_eq!(process(text, true), text);
+        }
+        assert_eq!(process("Don't  change this.", true), "Don't  change this.");
+    }
 }
