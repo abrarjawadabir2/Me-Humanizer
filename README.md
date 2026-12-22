@@ -23,6 +23,8 @@ Check mode reports possible wordiness and broad generalities. Both helpers recog
 
 Fix mode makes limited whitespace edits. Python also removes stray spaces before commas and semicolons. Python skips protected spans, including single-line quotations containing contractions. Rust skips whole lines with quotation marks or inline structured material. It checks words with internal apostrophes but still skips those lines in fix mode. Review changes to complex or multiline quotations manually.
 
+Both tools protect simple single-line Markdown references such as `[report][survey]` and `[report][]`. Python skips the matched span. Rust skips the entire line when it sees `][`. Check nested or multiline markup manually. The tools never open links. See [how to review citation destinations](references/editorial.md#check-what-a-citation-promises).
+
 Python returns JSON findings. Rust returns tab-separated findings (line, phrase, suggestion). Neither replaces the original file.
 
 ## Installable packages

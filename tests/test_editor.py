@@ -12,6 +12,20 @@ class EditorTests(unittest.TestCase):
     def test_protection(self):
         text = 'Keep  this.\n"Keep  this."\n```\ncode  here\n```\n'
         self.assertEqual(editor.review(text, True)[0], text.replace("Keep  this.", "Keep this.", 1))
+    def test_reference_links_preserve_labels_and_identifiers(self):
+        for link, key in (("[In order to appeal][Rule , 4]", "Rule , 4"),
+                          ("[In order to appeal , part 1][]", "In order to appeal , part 1")):
+            with self.subTest(link=link):
+                text = f"Please  read {link} first.\n[{key}]: /appeals\n"
+                self.assertEqual(editor.review(text), (text, []))
+                self.assertEqual(editor.review(text, True), (text.replace("Please  read", "Please read"), []))
+
+    def test_prose_around_reference_links(self):
+        text = "In order to apply, see [the  form][a] and [the  guide][b] today , please."
+        fixed, findings = editor.review(text, True)
+        self.assertEqual(fixed, text.replace("today ,", "today,"))
+        self.assertEqual([f["phrase"] for f in findings], ["in order to"])
+
     def test_idempotent(self):
         fixed = editor.review("Hello  world , today.  \n", True)[0]
         self.assertEqual(editor.review(fixed, True)[0], fixed)

@@ -40,7 +40,7 @@ fn protected(line: &str, editing: bool) -> bool {
         || trim.starts_with("- ") || trim.starts_with("* ") || trim.starts_with("+ ")
         || trim.split_once(". ").map_or(false, |(a, _)| !a.is_empty() && a.chars().all(|c| c.is_ascii_digit()))
         || line.contains(['`', '"', '“', '”', '‘']) || has_single_quote(line, editing)
-        || line.contains("://") || line.contains("](")
+        || line.contains("://") || line.contains("](") || line.contains("][")
 }
 fn fix(line: &str) -> String {
     let mut out = String::new();
@@ -107,6 +107,14 @@ mod tests {
         assert_eq!(process(text, true), "```\nfoo  bar\n```\n\"keep  this\"\nEdit this.\n");
     }
     #[test] fn retains_markdown_breaks() { assert_eq!(process("Keep this  \n", true), "Keep this  \n"); }
+    #[test]
+    fn preserves_reference_links_and_resumes_on_next_line() {
+        for link in ["[In order to appeal][Rule , 4]", "[In order to  appeal][]"] {
+            let text = format!("Read  {link} first.\nIn order to apply, read  on.\n");
+            assert_eq!(process(&text, true), text.replace("read  on", "read on"));
+            assert_eq!(process(&text, false), "2\tin order to\tconsider: to\n");
+        }
+    }
     #[test]
     fn apostrophes_in_prose() {
         for mark in ["'", "’"] {

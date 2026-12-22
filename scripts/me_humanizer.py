@@ -18,7 +18,7 @@ RULES = (
 # Skip structured lines, fenced blocks, and inline protected spans.
 # A single quote inside a word (such as don't) does not end a quotation.
 PROTECTED = re.compile(
-    r'(`[^`]*`|https?://\S+|\[[^\]]*\]\([^)]*\)|"[^"]*"|“[^”]*”'
+    r'(`[^`]*`|https?://\S+|\[[^\]]*\](?:\([^)]*\)|\[[^\]]*\])|"[^"]*"|“[^”]*”'
     r'|‘(?:[^’‘]|(?<=\w)’(?=\w))*’(?!\w)'
     r'|(?<!\w)\x27(?:[^\x27]|(?<=\w)\x27(?=\w))*\x27(?!\w))'
 )
